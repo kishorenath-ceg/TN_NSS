@@ -1,0 +1,12 @@
+node_modules/
+dist/
+server/dist/
+client/dist/
+server/data/local-db.json*
+server/uploads/
+.env
+server/.env
+client/.env
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

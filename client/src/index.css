@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Source Serif 4", "Noto Serif Tamil", Georgia, serif;
+  --font-sans: "Source Sans 3", "Noto Sans Tamil", system-ui, sans-serif;
+
+  --color-cream: #fcfbf7;
+  --color-sand: #f1f5f9;
+  --color-forest: #0b2247;
+  --color-forest-deep: #071733;
+  --color-terracotta: #b91c1c;
+  --color-saffron: #f59e0b;
+  --color-ochre: #b45309;
+  --color-charcoal: #1e293b;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: #fcfbf7;
+  color: #1e293b;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #f59e0b44;
+  color: #0b2247;
+}
+
+.dashed-heritage {
+  border: 1.5px dashed rgba(245, 158, 11, 0.45);
+}
+
+.pill-shadow {
+  box-shadow: 0 18px 42px -14px rgba(11, 34, 71, 0.2);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer-sweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.animate-reveal-up {
+  animation: reveal-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinetic-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.kinetic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px -16px rgba(11, 34, 71, 0.22);
+}
+
+.tamil-gradient-bar {
+  background: linear-gradient(90deg, #0b2247, #1d4ed8, #b91c1c, #d97706, #0b2247);
+  background-size: 200% 100%;
+  animation: shimmer-sweep 8s linear infinite;
+}
